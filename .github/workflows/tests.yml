@@ -22,13 +22,18 @@ jobs:
       run: exit 1
       if: ${{github.event.repository.private}}
     - name: Get testing lib
-      run: set -eu && git clone --branch main --single-branch --depth 1 https://github.com/Yandex-Practicum/tests-selfmade-project-2-public.git
+      run: |
+        set -eu
+        git init tests-selfmade-project-2-v2-public
+        git -C tests-selfmade-project-2-v2-public remote add origin https://github.com/practicetasks/tests-selfmade-project-2-v2-public.git
+        git -C tests-selfmade-project-2-v2-public fetch --depth 1 origin 0ef1b755a9ebe4edfe5ab926ad9f9ed8b39bc29f
+        git -C tests-selfmade-project-2-v2-public checkout --detach FETCH_HEAD
     - name: Run the tests
-      run: bash tests-selfmade-project-2-public/run.sh
+      run: bash tests-selfmade-project-2-v2-public/run.sh
     - name: Upload layout-compare
       uses: actions/upload-artifact@v3
       with:
         name: layout-compare
-        path: tests-selfmade-project-2-public/output.jpg
+        path: tests-selfmade-project-2-v2-public/output.jpg
     - name: Show test results
-      run: bash tests-selfmade-project-2-public/result.sh
+      run: bash tests-selfmade-project-2-v2-public/result.sh
